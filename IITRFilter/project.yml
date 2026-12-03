@@ -1,6 +1,6 @@
 name: IITRFilter
 options:
-  bundleIdPrefix: com.yourname.iitr
+  bundleIdPrefix: com.sms-blocker.iitr
   deploymentTarget:
     iOS: "16.0"
 settings:
@@ -16,7 +16,7 @@ targets:
       - target: FilterExt
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.iitr.filter
+        PRODUCT_BUNDLE_IDENTIFIER: com.sms-blocker.iitr.filter
         INFOPLIST_FILE: App/Info.plist
         CODE_SIGN_ENTITLEMENTS: App/App.entitlements
   FilterExt:
@@ -25,6 +25,6 @@ targets:
     sources: [FilterExt]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.iitr.filter.ext
+        PRODUCT_BUNDLE_IDENTIFIER: com.sms-blocker.iitr.filter.ext
         INFOPLIST_FILE: FilterExt/Info.plist
         CODE_SIGN_ENTITLEMENTS: FilterExt/FilterExt.entitlements

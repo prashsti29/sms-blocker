@@ -8,9 +8,8 @@ A Message Filter Extension can classify an SMS, but it cannot guarantee that the
 
 ## Setup
 
-1. Replace every `com.yourname.iitr` and `group.com.yourname.iitr.filter` string with a unique reverse-DNS prefix you control.
-2. Register the app and app-extension bundle IDs and app group in Apple Developer account, then enable App Groups for both targets.
-3. Push to GitHub and run the **Build IPA** workflow, or download the unsigned/ad-hoc artifact.
+1. Bundle IDs and App Group are set to `com.sms-blocker.iitr`, `com.sms-blocker.iitr.filter`, `com.sms-blocker.iitr.filter.ext`, and `group.com.sms-blocker.iitr.filter`. Register these exact IDs and the App Group in your Apple Developer account.
+2. Push to GitHub and run the **Build IPA** workflow, or download the unsigned/ad-hoc artifact.
 
 ## Keyword lists
 

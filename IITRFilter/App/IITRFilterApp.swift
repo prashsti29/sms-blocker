@@ -1,6 +1,6 @@
 import SwiftUI
 
-private let appGroup = "group.com.yourname.iitr.filter"
+private let appGroup = "group.com.sms-blocker.iitr.filter"
 
 @main
 struct IITRFilterApp: App {
