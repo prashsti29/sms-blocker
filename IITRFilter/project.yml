@@ -1,0 +1,30 @@
+name: IITRFilter
+options:
+  bundleIdPrefix: com.yourname.iitr
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    GENERATE_INFOPLIST_FILE: NO
+targets:
+  IITRFilter:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - target: FilterExt
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.iitr.filter
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/App.entitlements
+  FilterExt:
+    type: app-extension
+    platform: iOS
+    sources: [FilterExt]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.iitr.filter.ext
+        INFOPLIST_FILE: FilterExt/Info.plist
+        CODE_SIGN_ENTITLEMENTS: FilterExt/FilterExt.entitlements
