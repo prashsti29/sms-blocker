@@ -1,15 +1,20 @@
 import IdentityLookup
 
 // Edit these keyword lists without changing the filtering structure below.
-private let senderRules = ["IITREM", "IITR", "ROORKEE"]
+private let senderRules = ["IITREM-S", "CP-IITREM-S", "CP-IITREM", "IITREM", "IITR", "ROORKEE"]
 private let bodyRules = [
     "iit roorkee",
+    "CGPA",
+    "Semester",
+    "24113100",
     "iitr.ac.in",
     "iitr.ernet.in",
     "indian institute of technology roorkee",
-    "roorkee"
+    "roorkee",
+    "ACADEMIC AFFAIRS OFFICE",
+    "CEE",
+    "Dean of Academic Affairs"
 ]
-private let neverFilter = ["HDFCBK", "SBIINB", "SBIUPI", "ICICIB", "AXISBK", "OTP"]
 
 // Defense-in-depth body indicators are derived from the editable bodyRules above.
 private let compactBodyRules = [
@@ -17,8 +22,13 @@ private let compactBodyRules = [
     "iitracin",
     "iiternetin",
     "iitrernetin",
+    "CGPA",
+    "semester",
+    "24113100",
+    "iitracin",
     "indianinstituteoftechnologyroorkee",
-    "roorkee"
+    "roorkee",
+    "deanofacademicaffairs"
 ]
 
 private let appGroup = "group.com.sms-blocker.iitr.filter"
@@ -39,26 +49,22 @@ extension MessageFilterExtension: ILMessageFilterQueryHandling {
         var rule = "none"
         var action = ILMessageFilterAction.none
 
-        // Layer 1: sender safelist always wins.
-        if let safe = neverFilter.first(where: { sender.contains($0) }) {
-            rule = "safelist:\(safe)"
-
-        // Layer 2: exact sender-like tokens and normal alphanumeric normalized sender.
-        } else if let matched = senderRules.first(where: { sender.contains($0) }) {
+        // Layer 1: sender-like tokens and normal alphanumeric normalized sender.
+        if let matched = senderRules.first(where: { sender.contains($0) }) {
             rule = "sender:\(matched)"
             action = .junk
 
-        // Layer 3: direct body substring match.
+        // Layer 2: direct body substring match.
         } else if let matched = bodyRules.first(where: { body.contains($0) }) {
             rule = "body:\(matched)"
             action = .junk
 
-        // Layer 4: compact/punctuation-obfuscated body match.
+        // Layer 3: compact/punctuation-obfuscated body match.
         } else if let matched = compactBodyRules.first(where: { compactBody.contains($0) }) {
             rule = "body-normalized:\(matched)"
             action = .junk
 
-        // Layer 5: Unicode/whitespace/case-normalized body match from compact rules.
+        // Layer 4: Unicode/whitespace/case-normalized body match from compact rules.
         } else if compactBody.contains("iit") && compactBody.contains("roorkee") {
             rule = "body-crosscheck:iit+roorkee"
             action = .junk
