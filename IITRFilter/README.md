@@ -1,24 +1,38 @@
 # SMS Blocker
 
-An iOS 16+ SMS Identity Lookup Message Filter Extension. Any sender or message body containing a configured hardcoded keyword is sent to Junk.
+An iOS 16+ SMS filtering app built with Swift, SwiftUI, and Apple’s Identity Lookup framework. It checks incoming message sender IDs and message bodies against configured keywords and classifies matching messages as Junk.
 
-## Important iOS limitation
+## Build process
 
-A Message Filter Extension can classify an SMS, but it cannot guarantee that the carrier or iOS will prevent a message from being received or displayed. Apple controls the final filtering behavior. This app works fully offline and cannot physically block a sender or delete a message.
+The IPA is built automatically on GitHub Actions using a macOS runner:
 
-If iOS does not invoke the filter, no app can change that behavior. Enable the extension under **Settings > Apps > Messages > Unknown & Spam > Text Message Filter** (wording varies by iOS version).
+1. `project.yml` generates the Xcode project with XcodeGen.
+2. Xcode builds the app and message-filter extension for iOS.
+3. The workflow applies ad-hoc signing to the app and extension.
+4. The files are packaged into `Payload` and zipped as an `.ipa` artifact.
 
-## Setup
+The build workflow runs from `.github/workflows/build.yml` on pushes or manual trigger.
 
-1. Configure the bundle IDs and App Group in `project.yml` and the entitlement files.
-2. Register the app bundle ID, app-extension bundle ID, and App Group with your Apple Developer account.
-3. Push to GitHub and run the **Build IPA** workflow, or download the unsigned/ad-hoc artifact.
+## How filtering works
 
-## Keyword lists
+The extension normalizes sender text to uppercase and body text to lowercase, removes accents, and also removes punctuation and spaces for compact body matching. If a sender or body rule matches, it returns `.junk`; otherwise, it returns `.none`.
 
-Editable arrays are at the top of `FilterExt/MessageFilterExtension.swift`:
+The extension stores the timestamp, sender, and matched rule in App Group storage. The host app displays the newest 50 entries without storing message bodies.
 
-- `senderRules` — hardcoded sender names or prefixes sent to Junk.
-- `bodyRules` — hardcoded message text sent to Junk.
+## Customization
 
-The extension first normalizes sender and message text, then checks these keyword lists in order.
+To customize filtering for a user or organization, edit only these code blocks in `FilterExt/MessageFilterExtension.swift`:
+
+- `senderRules` — sender IDs or prefixes to classify as Junk.
+- `bodyRules` — message words or phrases to classify as Junk.
+- `compactBodyRules` — normalized versions of body keywords for checking punctuation or spacing variants.
+
+To change the app identity, update the bundle IDs and App Group values consistently in:
+
+- `project.yml`
+- `App/App.entitlements`
+- `FilterExt/FilterExt.entitlements`
+- `App/IITRFilterApp.swift`
+- `FilterExt/MessageFilterExtension.swift`
+
+Enable the message filter from **Settings → Apps → Messages → Unknown & Spam → Text Message Filter** after installation.
